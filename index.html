@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        .stats {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        input {
+            margin: 5px;
+            padding: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>COVID-19 Tracker</h1>
+        <form id="trackerForm">
+            <label for="cases">New Cases:</label>
+            <input type="number" id="cases" min="0" value="0"><br>
+            <label for="recoveries">New Recoveries:</label>
+            <input type="number" id="recoveries" min="0" value="0"><br>
+            <label for="deaths">New Deaths:</label>
+            <input type="number" id="deaths" min="0" value="0"><br>
+            <button type="button" onclick="addData()">Add Data</button>
+        </form>
+        <div class="stats" id="stats">
+            <h2>Statistics</h2>
+            <p>Total Cases: <span id="totalCases">0</span></p>
+            <p>Recoveries: <span id="totalRecoveries">0</span></p>
+            <p>Deaths: <span id="totalDeaths">0</span></p>
+            <p>Active Cases: <span id="activeCases">0</span></p>
+        </div>
+    </div>
+
+    <script>
+        let totalCases = 0;
+        let totalRecoveries = 0;
+        let totalDeaths = 0;
+
+        function addData() {
+            const cases = parseInt(document.getElementById('cases').value) || 0;
+            const recoveries = parseInt(document.getElementById('recoveries').value) || 0;
+            const deaths = parseInt(document.getElementById('deaths').value) || 0;
+
+            totalCases += cases;
+            totalRecoveries += recoveries;
+            totalDeaths += deaths;
+
+            const activeCases = totalCases - totalRecoveries - totalDeaths;
+
+            document.getElementById('totalCases').textContent = totalCases;
+            document.getElementById('totalRecoveries').textContent = totalRecoveries;
+            document.getElementById('totalDeaths').textContent = totalDeaths;
+            document.getElementById('activeCases').textContent = activeCases;
+
+            // Reset form
+            document.getElementById('cases').value = 0;
+            document.getElementById('recoveries').value = 0;
+            document.getElementById('deaths').value = 0;
+        }
+    </script>
+</body>
+</html>
